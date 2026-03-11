@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Shipment Risk Prediction</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial, Helvetica, sans-serif;
+background:linear-gradient(135deg,#16222A,#3A6073);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.card{
+background:white;
+padding:40px;
+width:500px;
+border-radius:12px;
+box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+
+h1{
+text-align:center;
+margin-bottom:20px;
+}
+
+.result-box{
+font-size:16px;
+}
+
+.result-box p{
+margin:12px 0;
+}
+
+.risk{
+font-size:18px;
+font-weight:bold;
+}
+
+.prob{
+font-weight:bold;
+}
+
+.actions{
+margin-top:15px;
+}
+
+.actions li{
+margin:8px 0;
+}
+
+button{
+margin-top:25px;
+padding:12px;
+width:100%;
+background:#16222A;
+color:white;
+border:none;
+border-radius:6px;
+font-size:15px;
+cursor:pointer;
+}
+
+button:hover{
+background:#3A6073;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>Shipment Risk Assessment</h1>
+
+<div class="result-box">
+
+<p class="prob">
+<strong>SLA Breach Probability:</strong>
+{{ probability }}
+</p>
+
+<p class="risk">
+<strong>Risk Level:</strong> {{ risk }}
+</p>
+
+<div class="actions">
+<p><strong>Recommended Actions:</strong></p>
+
+<ul>
+{% for action in action %}
+<li>{{ action }}</li>
+{% endfor %}
+</ul>
+
+</div>
+
+</div>
+
+<a href="/">
+<button>Check Another Shipment</button>
+</a>
+
+</div>
+
+</body>
+
+</html>

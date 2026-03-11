@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Shipment Risk Intelligence System</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+}
+
+.container{
+background:white;
+width:700px;
+padding:40px;
+border-radius:12px;
+box-shadow:0 20px 40px rgba(0,0,0,0.3);
+}
+
+h1{
+text-align:center;
+margin-bottom:5px;
+}
+
+.subtitle{
+text-align:center;
+color:gray;
+margin-bottom:25px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:14px;
+}
+
+label{
+font-weight:bold;
+font-size:14px;
+}
+
+input{
+width:100%;
+padding:8px;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+button{
+margin-top:25px;
+width:100%;
+padding:14px;
+background:#1f4037;
+color:white;
+border:none;
+border-radius:8px;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#145c4d;
+}
+
+.footer{
+text-align:center;
+margin-top:12px;
+font-size:12px;
+color:gray;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Shipment Risk Intelligence</h1>
+<div class="subtitle">
+AI-Based SLA Breach Prediction
+</div>
+
+<form action="/predict-ui" method="post">
+
+<div class="grid">
+
+<label>Carrier</label>
+<input type="number" name="carrier" required>
+
+<label>Shipping Mode</label>
+<input type="number" name="shipping_mode" required>
+
+<label>Region</label>
+<input type="number" name="region" required>
+
+<label>Origin Country</label>
+<input type="number" name="origin_country" required>
+
+<label>Destination Country</label>
+<input type="number" name="destination_country" required>
+
+<label>Shipment Weight (kg)</label>
+<input type="number" step="any" name="shipment_weight_kg" required>
+
+<label>Shipment Volume (cbm)</label>
+<input type="number" step="any" name="shipment_volume_cbm" required>
+
+<label>Priority Flag</label>
+<input type="number" name="priority_flag" required>
+
+<label>Fragile Flag</label>
+<input type="number" name="fragile_flag" required>
+
+<label>Temperature Control Flag</label>
+<input type="number" name="temperature_control_flag" required>
+
+<label>Planned Delivery Days</label>
+<input type="number" name="planned_delivery_days" required>
+
+<label>Actual Delivery Days</label>
+<input type="number" name="actual_delivery_days" required>
+
+<label>Delivery Delay Days</label>
+<input type="number" name="delivery_delay_days" required>
+
+<label>Shipping Cost (USD)</label>
+<input type="number" step="any" name="shipping_cost_usd" required>
+
+<label>Fuel Surcharge (%)</label>
+<input type="number" step="any" name="fuel_surcharge_pct" required>
+
+<label>Customs Delay Flag</label>
+<input type="number" name="customs_delay_flag" required>
+
+<label>Weather Disruption Flag</label>
+<input type="number" name="weather_disruption_flag" required>
+
+<label>Shipment Value (USD)</label>
+<input type="number" step="any" name="shipment_value_usd" required>
+
+<label>Insurance Flag</label>
+<input type="number" name="insurance_flag" required>
+
+</div>
+
+<button type="submit">
+ Predict Shipment Risk
+</button>
+
+</form>
+
+<div class="footer">
+Logistics AI Risk Intelligence Platform
+</div>
+
+</div>
+
+</body>
+
+</html>
