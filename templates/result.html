@@ -2,52 +2,47 @@
 <html>
 
 <head>
-<title>Shipment Risk Prediction</title>
+<title>Shipment Risk Result</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
 
 <style>
 
 body{
-margin:0;
-font-family:Arial, Helvetica, sans-serif;
-background:linear-gradient(135deg,#16222A,#3A6073);
-height:100vh;
+font-family:'Inter',sans-serif;
+background:linear-gradient(135deg,#141e30,#243b55);
 display:flex;
 justify-content:center;
 align-items:center;
+height:100vh;
+color:white;
 }
 
 .card{
-background:white;
+background:rgba(255,255,255,0.1);
 padding:40px;
 width:500px;
 border-radius:12px;
-box-shadow:0 10px 30px rgba(0,0,0,0.3);
+backdrop-filter:blur(10px);
+box-shadow:0 20px 40px rgba(0,0,0,0.3);
 }
 
 h1{
 text-align:center;
-margin-bottom:20px;
+margin-bottom:25px;
 }
 
-.result-box{
-font-size:16px;
-}
-
-.result-box p{
-margin:12px 0;
-}
-
-.risk{
-font-size:18px;
-font-weight:bold;
-}
-
-.prob{
-font-weight:bold;
+.metric{
+display:flex;
+justify-content:space-between;
+margin:10px 0;
+padding:10px;
+background:rgba(255,255,255,0.05);
+border-radius:6px;
 }
 
 .actions{
-margin-top:15px;
+margin-top:20px;
 }
 
 .actions li{
@@ -56,18 +51,18 @@ margin:8px 0;
 
 button{
 margin-top:25px;
-padding:12px;
 width:100%;
-background:#16222A;
-color:white;
+padding:12px;
 border:none;
-border-radius:6px;
-font-size:15px;
+border-radius:8px;
+background:linear-gradient(90deg,#00c6ff,#0072ff);
+color:white;
+font-size:16px;
 cursor:pointer;
 }
 
 button:hover{
-background:#3A6073;
+transform:scale(1.03);
 }
 
 </style>
@@ -78,21 +73,21 @@ background:#3A6073;
 
 <div class="card">
 
-<h1>Shipment Risk Assessment</h1>
+<h1>Shipment Risk Analysis</h1>
 
-<div class="result-box">
+<div class="metric">
+<span>SLA Breach Probability</span>
+<strong>{{ probability }}</strong>
+</div>
 
-<p class="prob">
-<strong>SLA Breach Probability:</strong>
-{{ probability }}
-</p>
-
-<p class="risk">
-<strong>Risk Level:</strong> {{ risk }}
-</p>
+<div class="metric">
+<span>Risk Level</span>
+<strong>{{ risk }}</strong>
+</div>
 
 <div class="actions">
-<p><strong>Recommended Actions:</strong></p>
+
+<p><strong>Recommended Actions</strong></p>
 
 <ul>
 {% for action in action %}
@@ -102,10 +97,8 @@ background:#3A6073;
 
 </div>
 
-</div>
-
 <a href="/">
-<button>Check Another Shipment</button>
+<button>Run Another Prediction</button>
 </a>
 
 </div>
